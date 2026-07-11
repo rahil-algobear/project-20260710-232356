@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shadow Realm — Sunwalker Outbreak</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+      "cannon-es": "https://unpkg.com/cannon-es@0.20.0/dist/cannon-es.js",
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm",
+      "howler": "https://cdn.jsdelivr.net/npm/howler@2.2.4/+esm"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="crosshair"><span></span><span></span><span></span><span></span></div>
+    <div id="hitmarker"></div>
+    <div id="damage-vignette"></div>
+
+    <div id="hud-bottom-left">
+      <div class="bar-label">HEALTH</div>
+      <div class="bar health"><div id="health-fill"></div></div>
+      <div class="bar-label">STAMINA</div>
+      <div class="bar stamina"><div id="stamina-fill"></div></div>
+    </div>
+
+    <div id="hud-bottom-right">
+      <div id="weapon-name">9MM PISTOL</div>
+      <div id="ammo"><span id="ammo-mag">12</span><span class="ammo-sep">/</span><span id="ammo-reserve">∞</span></div>
+    </div>
+
+    <div id="hud-top-left">
+      <div id="level-name">MARISOL BAY</div>
+      <div id="objective">Objective: —</div>
+      <div id="wave-timer" class="hidden"></div>
+    </div>
+
+    <div id="hud-top-right">
+      <canvas id="minimap" width="180" height="180"></canvas>
+      <div id="score">SCORE 0</div>
+      <div id="kills">KILLS 0</div>
+    </div>
+
+    <div id="interact-prompt" class="hidden">
+      <div id="interact-text">Hold [E]</div>
+      <div id="interact-bar"><div id="interact-fill"></div></div>
+    </div>
+
+    <div id="boss-bar" class="hidden">
+      <div id="boss-name">VERDANT PATRIARCH</div>
+      <div class="bar boss"><div id="boss-fill"></div></div>
+    </div>
+
+    <div id="announce" class="hidden"></div>
+  </div>
+
+  <!-- MAIN MENU -->
+  <div id="main-menu">
+    <div class="menu-inner">
+      <h1 class="game-title">SHADOW<span>REALM</span></h1>
+      <p class="tagline">"The monsters don't live in shadow. We do."</p>
+      <button id="btn-start" class="menu-btn">BEGIN OUTBREAK</button>
+      <button id="btn-controls" class="menu-btn secondary">CONTROLS</button>
+      <div id="controls-panel" class="hidden">
+        <p><b>WASD</b> Move &nbsp; <b>SHIFT</b> Sprint &nbsp; <b>SPACE</b> Jump &nbsp; <b>C</b> Crouch</p>
+        <p><b>MOUSE</b> Look / Fire &nbsp; <b>R</b> Reload &nbsp; <b>1/2/3</b> Weapons &nbsp; <b>E</b> Interact</p>
+        <p>Sunwalkers are <i>slower in shadow</i>. Use the darkness.</p>
+      </div>
+      <p class="credit">Dr. Elena Vasquez must end what Solaris began.</p>
+    </div>
+  </div>
+
+  <!-- GAME OVER / VICTORY -->
+  <div id="game-over" class="hidden">
+    <div class="menu-inner">
+      <h1 id="gameover-title">YOU DIED</h1>
+      <p id="gameover-sub">The sun keeps shining on the dead.</p>
+      <p id="gameover-stats"></p>
+      <button id="btn-retry" class="menu-btn">RETRY</button>
+      <button id="btn-menu" class="menu-btn secondary">MAIN MENU</button>
+    </div>
+  </div>
+
+  <!-- LOADING -->
+  <div id="loading" class="hidden">
+    <div class="menu-inner">
+      <h2 id="loading-title">LOADING</h2>
+      <div class="bar loadbar"><div id="load-fill"></div></div>
+      <p id="loading-tip">Tip: shoot the Bloater's glowing sac from range.</p>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
